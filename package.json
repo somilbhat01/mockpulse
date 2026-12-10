@@ -1,0 +1,87 @@
+{
+  "name": "mockpulse",
+  "displayName": "MockPulse — Local API Mock Server & Webhook Inspector",
+  "description": "Spin up a local API mock server, inspect live webhooks, inject latency/chaos faults, and export Go/Node/cURL stubs right inside VS Code.",
+  "version": "0.2.0",
+  "publisher": "mockpulse-dev",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Testing",
+    "Debuggers"
+  ],
+  "keywords": [
+    "mock",
+    "api",
+    "webhook",
+    "http",
+    "server",
+    "rest",
+    "testing",
+    "chaos"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onWebviewPanel:mockpulseDashboard"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mockpulse.openDashboard",
+        "title": "MockPulse: Open Inspector Dashboard"
+      },
+      {
+        "command": "mockpulse.startServer",
+        "title": "MockPulse: Start Mock Server"
+      },
+      {
+        "command": "mockpulse.stopServer",
+        "title": "MockPulse: Stop Mock Server"
+      },
+      {
+        "command": "mockpulse.initRoutes",
+        "title": "MockPulse: Create Starter routes.json"
+      },
+      {
+        "command": "mockpulse.activateLicense",
+        "title": "MockPulse: Activate Pro License"
+      },
+      {
+        "command": "mockpulse.importOpenApi",
+        "title": "MockPulse: Import OpenAPI / Swagger JSON"
+      }
+    ],
+    "configuration": {
+      "title": "MockPulse",
+      "properties": {
+        "mockpulse.port": {
+          "type": "number",
+          "default": 4010,
+          "description": "Default port for the local MockPulse HTTP server."
+        },
+        "mockpulse.routesFile": {
+          "type": "string",
+          "default": ".mockpulse/routes.json",
+          "description": "Workspace-relative path to the MockPulse routes configuration file."
+        },
+        "mockpulse.autoStart": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically start the mock server when a workspace containing .mockpulse/routes.json opens."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:go": "go test -C cli -v ./...",
+    "check": "node --check src/extension.js src/mockEngine.js src/webviewHtml.js src/license.js src/openapiImporter.js scripts/generateIcon.js",
+    "cli": "go run -C cli . -port 4010 -routes ../.mockpulse/routes.json",
+    "gen-icon": "node scripts/generateIcon.js"
+  }
+}

@@ -1,0 +1,9 @@
+.github/**
+.vscode/**
+.mockpulse/**
+cli/**
+scripts/**
+test/**
+jsconfig.json
+.gitignore
+*.vsix

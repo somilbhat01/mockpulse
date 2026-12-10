@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "id": "health-check",
+      "name": "Health Check",
+      "enabled": true,
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "delayMs": 0,
+      "errorRate": 0,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "ok": true,
+        "service": "mockpulse",
+        "timestamp": "{{$isoDate}}"
+      }
+    },
+    {
+      "id": "get-user",
+      "name": "Get User by ID",
+      "enabled": true,
+      "method": "GET",
+      "path": "/api/users/:id",
+      "status": 200,
+      "delayMs": 40,
+      "errorRate": 0,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "id": "{{params.id}}",
+        "name": "User {{params.id}}",
+        "active": true,
+        "fetchedAt": "{{$isoDate}}"
+      }
+    },
+    {
+      "id": "create-user",
+      "name": "Create User",
+      "enabled": true,
+      "method": "POST",
+      "path": "/api/users",
+      "status": 201,
+      "delayMs": 60,
+      "errorRate": 0,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "id": "{{$uuid}}",
+        "email": "{{body.email}}",
+        "created": true
+      }
+    },
+    {
+      "id": "webhook-payments",
+      "name": "Webhook Receiver",
+      "enabled": true,
+      "method": "POST",
+      "path": "/webhooks/payments",
+      "status": 200,
+      "delayMs": 0,
+      "errorRate": 0,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "received": true,
+        "eventId": "{{$uuid}}"
+      }
+    }
+  ]
+}
