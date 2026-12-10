@@ -3,7 +3,7 @@
   "displayName": "MockPulse — Local API Mock Server & Webhook Inspector",
   "description": "Spin up a local API mock server, inspect live webhooks, inject latency/chaos faults, and export Go/Node/cURL stubs right inside VS Code.",
   "version": "0.2.0",
-  "publisher": "mockpulse-dev",
+  "publisher": "somilbhat01",
   "license": "MIT",
   "icon": "assets/icon.png",
   "repository": {
