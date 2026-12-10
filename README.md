@@ -1,5 +1,8 @@
 # MockPulse
 
+[![CI](https://github.com/somilbhat01/mockpulse/actions/workflows/ci.yml/badge.svg)](https://github.com/somilbhat01/mockpulse/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
 **Your API. Your Rules. Your Testing Environment.**
 
 MockPulse is a lightweight, zero-dependency API mocking, webhook inspection, and chaos testing toolkit built directly into **VS Code**—paired with a standalone **Go CLI** that runs the exact same route config in your terminal or CI/CD pipeline.
